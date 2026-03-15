@@ -1,0 +1,73 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Flower Shop - Login</title>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252" />
+<link rel="stylesheet" type="text/css" href="/public/css/style.css" />
+</head>
+<body>
+<div id="wrap">
+  <div class="header">
+    <div class="logo"><a href="/home"><img src="/public/images/logo.gif" alt="" border="0" /></a></div>
+    <div id="menu">
+      <ul>
+        <li><a href="/home">Trang Chủ</a></li>
+        <li><a href="/product">Sản Phẩm</a></li>
+        <li class="selected"><a href="/login">Đăng Nhập</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="center_content">
+    <div class="left_content">
+      <div class="title"><span class="title_icon"><img src="/public/images/bullet1.gif" alt="" /></span>Tài Khoản Của Tôi</div>
+      <div class="feat_prod_box_details">
+        <p class="details"> Vui lòng đăng nhập để có thể mua hàng, quản lý đơn hàng và sử dụng nhiều tính năng hấp dẫn khác từ Brave Store. </p>
+        <div class="contact_form">
+          <div class="form_subtitle">Đăng nhập vào tài khoản</div>
+          <% if (error) { %>
+            <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); color: #ef4444; padding: 10px; margin-bottom: 10px; font-size: 12px;">
+                <%= error %>
+            </div>
+          <% } %>
+          <form action="/login" method="POST">
+            <div class="form_row">
+              <label class="contact"><strong>Email:</strong></label>
+              <input type="email" name="email" class="contact_input" required />
+            </div>
+            <div class="form_row">
+              <label class="contact"><strong>Mật khẩu:</strong></label>
+              <input type="password" name="password" class="contact_input" required />
+            </div>
+            <div class="form_row">
+              <input type="submit" class="register" value="Đăng Nhập" />
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="clear"></div>
+    </div>
+    <!--end of left content-->
+    <div class="right_content">
+      <div class="languages_box"> <span class="red">Languages:</span> <a href="#" class="selected"><img src="/public/images/gb.gif" alt="" border="0" /></a> <a href="#"><img src="/public/images/fr.gif" alt="" border="0" /></a> <a href="#"><img src="/public/images/de.gif" alt="" border="0" /></a> </div>
+      <div class="currency"> <span class="red">Currency: </span> <a href="#">GBP</a> <a href="#">EUR</a> <a href="#" class="selected">USD</a> </div>
+      <div class="cart">
+        <div class="title"><span class="title_icon"><img src="/public/images/cart.gif" alt="" /></span>My cart</div>
+        <div class="home_cart_content"> 0 x items | <span class="red">TOTAL: 0$</span> </div>
+        <a href="/product" class="view_cart">view cart</a> </div>
+      <div class="title"><span class="title_icon"><img src="/public/images/bullet3.gif" alt="" /></span>About Our Shop</div>
+      <div class="about">
+        <p> <img src="/public/images/about.gif" alt="" class="right" /> Flower Shop là nơi mang đến những sản phẩm chất lượng nhất. </p>
+      </div>
+    </div>
+    <!--end of right content-->
+    <div class="clear"></div>
+  </div>
+  <!--end of center content-->
+  <div class="footer">
+    <div class="left_footer"><img src="/public/images/footer_logo.gif" alt="" /><br />
+      <a href="http://csscreme.com"><img src="/public/images/csscreme.gif" alt="" border="0" /></a></div>
+    <div class="right_footer"> <a href="/home">home</a> <a href="#">about us</a> <a href="#">services</a> <a href="#">privacy policy</a> <a href="#">contact us</a> </div>
+  </div>
+</div>
+</body>
+</html>

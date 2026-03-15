@@ -1,0 +1,129 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Flower Shop - Cart</title>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252" />
+<link rel="stylesheet" type="text/css" href="/public/css/style.css" />
+</head>
+<body>
+<div id="wrap">
+  <div class="header">
+    <div class="logo"><a href="http://all-free-download.com/free-website-templates/"><img src="/public/images/logo.gif" alt="" border="0" /></a></div>
+    <div id="menu">
+      <ul>
+        <li><a href="/home">Trang Chủ</a></li>
+        <li class="selected"><a href="/product">Sản Phẩm</a></li>
+        <% if (locals.user) { %>
+            <% if (locals.user.role === 'admin') { %>
+                <li><a href="/admin" style="color: #a81f22;">Quản Trị Admin</a></li>
+                <li><a href="#">Xin chào, Quản Trị Viên</a></li>
+            <% } else { %>
+                <li><a href="#">Xin chào, <%= locals.user.email %></a></li>
+            <% } %>
+            <li><a href="/logout">Đăng Xuất</a></li>
+        <% } else { %>
+            <li><a href="/login">Đăng Nhập</a></li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+  <div class="center_content">
+    <div class="left_content">
+      <div class="title"><span class="title_icon"><img src="/public/images/bullet1.gif" alt="" /></span>Cửa Hàng</div>
+      <div class="feat_prod_box_details">
+        <table class="cart_table">
+          <tr class="cart_title">
+            <td>Hình Ảnh</td>
+            <td>Tên Sản Phẩm</td>
+            <td>Danh Mục</td>
+            <td>Giá</td>
+            <td>Mua</td>
+          </tr>
+          <% products.forEach(function(p) { %>
+          <tr>
+            <td>
+                <% if(p.image) { %>
+                    <img src="/public/images/<%= p.image %>" alt="" border="0" class="cart_thumb" style="width: 50px; height: 50px; object-fit: cover;" />
+                <% } else { %>
+                    <div style="width: 50px; height: 50px; background: #eee; display: flex; align-items: center; justify-content: center; border: 1px solid #ccc; font-size: 10px;">No IMG</div>
+                <% } %>
+            </td>
+            <td><%= p.name %></td>
+            <td><%= p.category %></td>
+            <td>$<%= p.price.toFixed(2) %></td>
+            <td><a href="#" class="checkout" style="float: none; margin: 0 auto;">Thêm</a></td>
+          </tr>
+          <% }); %>
+          <tr>
+            <td colspan="4" class="cart_total"><span class="red">Giao Hàng:</span></td>
+            <td> Miễn Phí</td>
+          </tr>
+        </table>
+        <a href="http://all-free-download.com/free-website-templates/" class="continue">&lt; continue</a> <a href="http://all-free-download.com/free-website-templates/" class="checkout">checkout &gt;</a> </div>
+      <div class="clear"></div>
+    </div>
+    <!--end of left content-->
+    <div class="right_content">
+      <div class="languages_box"> <span class="red">Languages:</span> <a href="http://all-free-download.com/free-website-templates/"><img src="/public/images/gb.gif" alt="" border="0" /></a> <a href="http://all-free-download.com/free-website-templates/"><img src="/public/images/fr.gif" alt="" border="0" /></a> <a href="http://all-free-download.com/free-website-templates/"><img src="/public/images/de.gif" alt="" border="0" /></a> </div>
+      <div class="currency"> <span class="red">Currency: </span> <a href="http://all-free-download.com/free-website-templates/">GBP</a> <a href="http://all-free-download.com/free-website-templates/">EUR</a> <a href="http://all-free-download.com/free-website-templates/"><strong>USD</strong></a> </div>
+      <div class="cart">
+        <div class="title"><span class="title_icon"><img src="/public/images/cart.gif" alt="" /></span>My cart</div>
+        <div class="home_cart_content"> 3 x items | <span class="red">TOTAL: 100$</span> </div>
+        <a href="http://all-free-download.com/free-website-templates/" class="view_cart">view cart</a> </div>
+      <div class="title"><span class="title_icon"><img src="/public/images/bullet3.gif" alt="" /></span>About Our Shop</div>
+      <div class="about">
+        <p> <img src="/public/images/about.gif" alt="" class="right" /> Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud. </p>
+      </div>
+      <div class="right_box">
+        <div class="title"><span class="title_icon"><img src="/public/images/bullet4.gif" alt="" /></span>Promotions</div>
+        <div class="new_prod_box"> <a href="http://all-free-download.com/free-website-templates/">product name</a>
+          <div class="new_prod_bg"> <span class="new_icon"><img src="/public/images/promo_icon.gif" alt="" /></span> <a href="http://all-free-download.com/free-website-templates/"><img src="/public/images/thumb1.gif" alt="" class="thumb" border="0" /></a> </div>
+        </div>
+        <div class="new_prod_box"> <a href="http://all-free-download.com/free-website-templates/">product name</a>
+          <div class="new_prod_bg"> <span class="new_icon"><img src="/public/images/promo_icon.gif" alt="" /></span> <a href="http://all-free-download.com/free-website-templates/"><img src="/public/images/thumb2.gif" alt="" class="thumb" border="0" /></a> </div>
+        </div>
+        <div class="new_prod_box"> <a href="http://all-free-download.com/free-website-templates/">product name</a>
+          <div class="new_prod_bg"> <span class="new_icon"><img src="/public/images/promo_icon.gif" alt="" /></span> <a href="http://all-free-download.com/free-website-templates/"><img src="/public/images/thumb3.gif" alt="" class="thumb" border="0" /></a> </div>
+        </div>
+      </div>
+      <div class="right_box">
+        <div class="title"><span class="title_icon"><img src="/public/images/bullet5.gif" alt="" /></span>Categories</div>
+        <ul class="list">
+          <li><a href="http://all-free-download.com/free-website-templates/">accesories</a></li>
+          <li><a href="http://all-free-download.com/free-website-templates/">flower gifts</a></li>
+          <li><a href="http://all-free-download.com/free-website-templates/">specials</a></li>
+          <li><a href="http://all-free-download.com/free-website-templates/">hollidays gifts</a></li>
+          <li><a href="http://all-free-download.com/free-website-templates/">accesories</a></li>
+          <li><a href="http://all-free-download.com/free-website-templates/">flower gifts</a></li>
+          <li><a href="http://all-free-download.com/free-website-templates/">specials</a></li>
+          <li><a href="http://all-free-download.com/free-website-templates/">hollidays gifts</a></li>
+          <li><a href="http://all-free-download.com/free-website-templates/">accesories</a></li>
+          <li><a href="http://all-free-download.com/free-website-templates/">flower gifts</a></li>
+          <li><a href="http://all-free-download.com/free-website-templates/">specials</a></li>
+        </ul>
+        <div class="title"><span class="title_icon"><img src="/public/images/bullet6.gif" alt="" /></span>Partners</div>
+        <ul class="list">
+          <li><a href="http://all-free-download.com/free-website-templates/">accesories</a></li>
+          <li><a href="http://all-free-download.com/free-website-templates/">flower gifts</a></li>
+          <li><a href="http://all-free-download.com/free-website-templates/">specials</a></li>
+          <li><a href="http://all-free-download.com/free-website-templates/">hollidays gifts</a></li>
+          <li><a href="http://all-free-download.com/free-website-templates/">accesories</a></li>
+          <li><a href="http://all-free-download.com/free-website-templates/">flower gifts</a></li>
+          <li><a href="http://all-free-download.com/free-website-templates/">specials</a></li>
+          <li><a href="http://all-free-download.com/free-website-templates/">hollidays gifts</a></li>
+          <li><a href="http://all-free-download.com/free-website-templates/">accesories</a></li>
+        </ul>
+      </div>
+    </div>
+    <!--end of right content-->
+    <div class="clear"></div>
+  </div>
+  <!--end of center content-->
+  <div class="footer">
+    <div class="left_footer"><img src="/public/images/footer_logo.gif" alt="" /><br />
+      <a href="http://csscreme.com"><img src="/public/images/csscreme.gif" alt="" border="0" /></a></div>
+    <div class="right_footer"> <a href="http://all-free-download.com/free-website-templates/">home</a> <a href="http://all-free-download.com/free-website-templates/">about us</a> <a href="http://all-free-download.com/free-website-templates/">services</a> <a href="http://all-free-download.com/free-website-templates/">privacy policy</a> <a href="http://all-free-download.com/free-website-templates/">contact us</a> </div>
+  </div>
+</div>
+<div align=center>This template  downloaded form <a href='http://all-free-download.com/free-website-templates/'>free website templates</a></div></body>
+</html>

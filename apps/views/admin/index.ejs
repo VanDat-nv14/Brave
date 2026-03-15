@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brave Store - Admin Control Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <style>
+        body, html {
+            margin: 0; padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f9;
+            height: 100vh;
+        }
+
+        /* Top Header using template's menu background */
+        .admin-header {
+            background: url('/public/images/menu_bg.jpg') repeat-x;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .admin-header .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+        }
+        .admin-header .logout-btn {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .admin-header .logout-btn:hover { text-decoration: underline; }
+
+        /* Layout Container */
+        .admin-container {
+            display: flex;
+            height: calc(100vh - 54px);
+        }
+
+        /* Sidebar using template's left content background colors */
+        .sidebar {
+            width: 250px;
+            background: #DFDFDF;
+            border-right: 1px solid #ccc;
+            flex-shrink: 0;
+        }
+        .sidebar-menu {
+            list-style: none;
+            padding: 0; margin: 0;
+        }
+        .sidebar-menu li a {
+            display: block;
+            padding: 15px 20px;
+            color: #333;
+            text-decoration: none;
+            font-weight: bold;
+            border-bottom: 1px solid #ccc;
+        }
+        .sidebar-menu li a:hover, .sidebar-menu li a.active {
+            background: url('/public/images/center_bg.gif') repeat-x;
+            color: #a81f22;
+        }
+        .sidebar-menu li a i {
+            margin-right: 10px;
+            color: #a81f22;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .page-title {
+            color: #a81f22;
+            margin-top: 0;
+            border-bottom: 2px solid #a81f22;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .page-title img { margin-right: 10px; }
+
+        /* Table Design */
+        .admin-card {
+            background: #fff;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 20px;
+            border: 1px solid #ddd;
+        }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .admin-table th {
+            background-color: #f8f9fa;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid #ddd;
+            color: #333;
+        }
+        .admin-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: middle;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #a81f22;
+            margin-right: 10px;
+            font-size: 16px;
+        }
+        .badge {
+            padding: 5px 10px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .btn-primary {
+            background: #a81f22;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .btn-primary:hover { background: #8c191c; }
+
+        /* Modal Styling */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: #fff;
+            padding: 25px;
+            width: 450px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border-top: 5px solid #a81f22;
+        }
+        .modal h2 { margin-top: 0; color: #a81f22; font-size: 18px; border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 20px;}
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 13px; color: #555;}
+        .form-control { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;}
+        .btn-cancel { background: #f1f1f1; color: #333; border: 1px solid #ccc; padding: 10px 20px; cursor: pointer; border-radius: 4px; font-weight: bold;}
+    </style>
+</head>
+<body>
+
+<div class="admin-header">
+    <a href="/home" class="logo"><i class="fas fa-leaf"></i> Brave Store Admin</a>
+    <div>
+        <span style="margin-right: 15px;"><i class="fas fa-user-circle"></i> Xin chào, Quản trị viên</span>
+        <a href="/logout" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Đăng Xuất</a>
+    </div>
+</div>
+
+<div class="admin-container">
+    <div class="sidebar">
+        <ul class="sidebar-menu">
+            <li><a href="/admin" class="active"><i class="fas fa-box"></i> Quản Trị Sản Phẩm</a></li>
+            <li><a href="/home"><i class="fas fa-store"></i> Xem Cửa Hàng</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <h2 class="page-title">
+            <img src="/public/images/bullet1.gif" alt="" /> Danh Sách Sản Phẩm
+        </h2>
+        
+        <div class="admin-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <span style="font-size: 14px; color: #666;">Quản lý và cập nhật thông tin sản phẩm của cửa hàng.</span>
+                <button class="btn-primary" onclick="toggleModal()"><i class="fas fa-plus"></i> Thêm Mới</button>
+            </div>
+
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Hình Ảnh</th>
+                        <th>Tên Sản Phẩm</th>
+                        <th>Danh Mục</th>
+                        <th>Giá</th>
+                        <th>Trạng Thái</th>
+                        <th>Hành Động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% products.forEach(function(p) { %>
+                    <tr>
+                        <td>
+                            <% if(p.image) { %>
+                                <img src="/public/images/<%= p.image %>" alt="<%= p.name %>" style="width: 60px; height: 60px; object-fit: cover; border-radius: 4px; border: 1px solid #ddd;">
+                            <% } else { %>
+                                <div style="width:60px;height:60px;background:#eee;display:flex;align-items:center;justify-content:center;border-radius: 4px; border: 1px solid #ddd; font-size: 11px; color:#999;"><i class="fas fa-image fa-2x"></i></div>
+                            <% } %>
+                        </td>
+                        <td><strong><%= p.name %></strong></td>
+                        <td>
+                            <% if(p.category === 'flower gifts') { %>Hoa Quà Tặng<% } %>
+                            <% if(p.category === 'accesories') { %>Phụ Kiện<% } %>
+                            <% if(p.category === 'specials') { %>Đặc Biệt<% } %>
+                            <% if(p.category === 'hollidays gifts') { %>Quà Lễ Hội<% } %>
+                        </td>
+                        <td><strong style="color: #a81f22;">$<%= p.price.toFixed(2) %></strong></td>
+                        <td><span class="badge">Đang Bán</span></td>
+                        <td>
+                            <button class="action-btn" title="Sửa" onclick="openEditModal('<%= p.id %>', '<%= p.name %>', '<%= p.category %>', '<%= p.price %>', '<%= p.description %>', '<%= p.image || p.icon %>')"><i class="fas fa-edit"></i></button>
+                            <form action="/admin/delete/<%= p.id %>" method="POST" style="display:inline;" onsubmit="return confirm('Bạn có chắc muốn xóa sản phẩm này?');">
+                                <button type="submit" class="action-btn" title="Xóa" style="color: #666;"><i class="fas fa-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Add Modal -->
+<div class="modal-overlay" id="productModal">
+    <div class="modal">
+        <h2><img src="/public/images/bullet4.gif" alt="" style="vertical-align: middle; margin-right: 5px;"/> Thêm Sản Phẩm Mới</h2>
+        <form id="addProductForm" action="/admin/add" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label>Hình Ảnh Sản Phẩm</label>
+                <input type="file" class="form-control" name="image" accept="image/*">
+            </div>
+            <div class="form-group">
+                <label>Tên Sản Phẩm (VNĐ)</label>
+                <input type="text" class="form-control" name="name" required>
+            </div>
+            <div class="form-group">
+                <label>Danh Mục</label>
+                <select class="form-control" name="category" required>
+                    <option value="">Chọn danh mục</option>
+                    <option value="flower gifts">Hoa Quà Tặng</option>
+                    <option value="accesories">Phụ Kiện</option>
+                    <option value="specials">Đặc Biệt</option>
+                    <option value="hollidays gifts">Quà Lễ Hội</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Giá ($)</label>
+                <input type="number" step="0.01" class="form-control" name="price" required>
+            </div>
+            <div class="form-group">
+                <label>Mô tả chi tiết</label>
+                <textarea class="form-control" name="description" rows="3"></textarea>
+            </div>
+            <div style="text-align: right; margin-top: 20px;">
+                <button type="button" class="btn-cancel" onclick="toggleModal()">Trở lại</button>
+                <button type="submit" class="btn-primary">Lưu Sản Phẩm</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal-overlay" id="editProductModal">
+    <div class="modal">
+        <h2><img src="/public/images/bullet4.gif" alt="" style="vertical-align: middle; margin-right: 5px;"/> Cập Nhật Sản Phẩm</h2>
+        <form id="editProductForm" action="/admin/edit" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label>Hình Ảnh Mới (Bỏ trống nếu giữ nguyên)</label>
+                <input type="file" class="form-control" name="image" accept="image/*">
+            </div>
+            <div class="form-group">
+                <label>Tên Sản Phẩm</label>
+                <input type="text" class="form-control" id="edit_name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label>Danh Mục</label>
+                <select class="form-control" id="edit_category" name="category" required>
+                    <option value="flower gifts">Hoa Quà Tặng</option>
+                    <option value="accesories">Phụ Kiện</option>
+                    <option value="specials">Đặc Biệt</option>
+                    <option value="hollidays gifts">Quà Lễ Hội</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Giá ($)</label>
+                <input type="number" step="0.01" class="form-control" id="edit_price" name="price" required>
+            </div>
+            <div class="form-group">
+                <label>Mô tả chi tiết</label>
+                <textarea class="form-control" id="edit_description" name="description" rows="3"></textarea>
+            </div>
+            <div style="text-align: right; margin-top: 20px;">
+                <button type="button" class="btn-cancel" onclick="toggleEditModal()">Trở lại</button>
+                <button type="submit" class="btn-primary">Hoàn Tất Sửa</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function toggleModal() {
+        const modal = document.getElementById('productModal');
+        modal.classList.toggle('active');
+    }
+
+    function toggleEditModal() {
+        const modal = document.getElementById('editProductModal');
+        modal.classList.toggle('active');
+    }
+    
+    function openEditModal(id, name, category, price, description) {
+        document.getElementById('editProductForm').action = "/admin/edit/" + id;
+        document.getElementById('edit_name').value = name;
+        document.getElementById('edit_category').value = category;
+        document.getElementById('edit_price').value = price;
+        document.getElementById('edit_description').value = description && description !== 'undefined' ? description : '';
+        toggleEditModal();
+    }
+</script>
+</body>
+</html>
