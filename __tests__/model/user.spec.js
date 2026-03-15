@@ -47,4 +47,4 @@ describe('Model User', () => {
       expect(list.length).toBeGreaterThanOrEqual(2);
     });
   });
-});
+
